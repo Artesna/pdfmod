@@ -1,4 +1,7 @@
+
 export type FontFamily = 'Helvetica' | 'Times-Roman' | 'Courier';
+
+export type Tool = 'cursor' | 'text-select';
 
 export interface Annotation {
   id: string;
@@ -12,6 +15,7 @@ export interface Annotation {
   color: string;
   fontSize: number;
   fontFamily: FontFamily;
+  isOverlay?: boolean; // If true, draws a background to hide original text
 }
 
 export interface PDFMetadata {
@@ -32,4 +36,28 @@ export enum AppStatus {
 export interface AIResponse {
   summary?: string;
   suggestions?: string[];
+}
+
+export interface SelectionPopup {
+  x: number;
+  y: number;
+  text: string;
+  pdfX: number;
+  pdfY: number;
+  width: number;
+  height: number;
+}
+
+export type SidebarMode = 'summary' | 'editor';
+
+export interface EditorData {
+  originalText: string;
+  page: number;
+  x: number;
+  y: number;
+}
+
+export interface AlignmentGuide {
+  type: 'vertical' | 'horizontal';
+  position: number; // PDF coordinate
 }
